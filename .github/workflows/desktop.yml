@@ -1,0 +1,47 @@
+name: desktop
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Empacotar versão desktop local (127.0.0.1)
+        run: |
+          mkdir -p desktop-pkg/scripts
+          cp -r dist desktop-pkg/dist
+          cp scripts/serve-offline.mjs desktop-pkg/scripts/serve-offline.mjs
+          cat <<'BAT' > desktop-pkg/iniciar-windows.bat
+          @echo off
+          echo Iniciando Ordem no Caos em http://127.0.0.1:4173 ...
+          start http://127.0.0.1:4173
+          node scripts\serve-offline.mjs
+          BAT
+          cat <<'SH' > desktop-pkg/iniciar-mac-linux.sh
+          #!/usr/bin/env bash
+          echo "Iniciando Ordem no Caos em http://127.0.0.1:4173 ..."
+          node "$(dirname "$0")/scripts/serve-offline.mjs"
+          SH
+          chmod +x desktop-pkg/iniciar-mac-linux.sh
+          cat <<'TXT' > desktop-pkg/LEIA-ME.txt
+          Ordem no Caos — Pacote Desktop 100% Local
+          Requisito: Node.js 20+ instalado.
+          Windows: clique em iniciar-windows.bat
+          macOS / Linux: execute ./iniciar-mac-linux.sh e abra http://127.0.0.1:4173
+          Todos os dados ficam somente no seu computador (IndexedDB).
+          TXT
+          (cd desktop-pkg && zip -rq ../ordem-no-caos-desktop.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ordem-no-caos-desktop-zip
+          path: ordem-no-caos-desktop.zip

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ordem no Caos</string>
+    <string name="title_activity_main">Ordem no Caos</string>
+    <string name="package_name">br.com.ordemnocaos.offline</string>
+    <string name="custom_url_scheme">br.com.ordemnocaos.offline</string>
+</resources>

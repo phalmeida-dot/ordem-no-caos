@@ -1,0 +1,43 @@
+name: apk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Compilar APK Android
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Conferir zero permissão INTERNET no APK
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          PERMS=$("$BT/aapt" dump permissions "$APK")
+          echo "$PERMS"
+          if echo "$PERMS" | grep -q "android.permission.INTERNET"; then
+            echo "ERRO: APK declarou android.permission.INTERNET!"
+            exit 1
+          fi
+          echo "OK: APK compilado sem permissão INTERNET."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ordem-no-caos-android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

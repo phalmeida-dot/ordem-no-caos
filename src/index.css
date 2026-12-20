@@ -1,0 +1,540 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    --background: 220 20% 7%;
+    --foreground: 40 20% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 40 20% 92%;
+
+    --primary: 38 90% 55%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 16% 14%;
+    --secondary-foreground: 40 15% 80%;
+
+    --muted: 220 14% 16%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 38 70% 45%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 18%;
+    --input: 220 14% 18%;
+    --ring: 38 90% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 40 15% 80%;
+    --sidebar-primary: 38 90% 55%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 14% 14%;
+    --sidebar-accent-foreground: 40 15% 80%;
+    --sidebar-border: 220 14% 16%;
+    --sidebar-ring: 38 90% 55%;
+
+    /* ONC custom tokens */
+    --gold: 38 90% 55%;
+    --gold-dim: 38 60% 35%;
+    --gold-glow: 38 100% 65%;
+    --surface-elevated: 220 16% 12%;
+    --surface-hover: 220 14% 16%;
+    --gradient-gold: linear-gradient(135deg, hsl(38 90% 55%), hsl(28 85% 50%));
+    --gradient-dark: linear-gradient(180deg, hsl(220 20% 7%), hsl(220 18% 10%));
+    --shadow-gold: 0 4px 30px -8px hsl(38 90% 55% / 0.25);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.4);
+
+    /* Module colors */
+    --module-finance: 38 90% 55%;
+    --module-tax: 160 60% 45%;
+    --module-liquidity: 210 80% 55%;
+    --module-pension: 280 55% 55%;
+    --module-acquisition: 350 70% 55%;
+    --module-reports: 40 15% 65%;
+    --module-vault: 200 70% 50%;
+    --module-forum: 190 70% 50%;
+    --module-news: 25 85% 55%;
+    --module-tasks: 330 65% 55%;
+    --module-travel: 175 70% 45%;
+    --module-auto: 210 80% 55%;
+    --module-moto: 25 85% 55%;
+    --module-legal: 260 70% 55%;
+    --module-health: 340 75% 55%;
+    --module-electronics: 200 80% 55%;
+
+    /* Signal colors */
+    --signal-bullish: 145 65% 45%;
+    --signal-bearish: 0 72% 51%;
+    --signal-neutral: 45 90% 55%;
+    --signal-info: 200 80% 55%;
+
+    /* Regime backgrounds */
+    --regime-expansion: 145 65% 12%;
+    --regime-expansion-border: 145 65% 25%;
+    --regime-moderate: 175 70% 12%;
+    --regime-moderate-border: 175 70% 25%;
+    --regime-flat: 45 70% 12%;
+    --regime-flat-border: 45 70% 25%;
+    --regime-tightening: 0 70% 12%;
+    --regime-tightening-border: 0 70% 25%;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 220 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 12%;
+
+    --primary: 38 90% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 14% 30%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 38 70% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 85%;
+    --input: 220 14% 85%;
+    --ring: 38 90% 48%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 97%;
+    --sidebar-foreground: 220 14% 30%;
+    --sidebar-primary: 38 90% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 92%;
+    --sidebar-accent-foreground: 220 14% 30%;
+    --sidebar-border: 220 14% 88%;
+    --sidebar-ring: 38 90% 48%;
+
+    /* ONC custom tokens */
+    --gold: 38 90% 48%;
+    --gold-dim: 38 60% 35%;
+    --gold-glow: 38 100% 60%;
+    --surface-elevated: 0 0% 96%;
+    --surface-hover: 220 14% 94%;
+    --gradient-gold: linear-gradient(135deg, hsl(38 90% 48%), hsl(28 85% 42%));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 98%), hsl(0 0% 96%));
+    --shadow-gold: 0 4px 30px -8px hsl(38 90% 48% / 0.2);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.08);
+
+    /* Module colors */
+    --module-finance: 38 90% 48%;
+    --module-tax: 160 60% 38%;
+    --module-liquidity: 210 80% 48%;
+    --module-pension: 280 55% 48%;
+    --module-acquisition: 350 70% 48%;
+    --module-reports: 40 15% 50%;
+    --module-vault: 200 70% 42%;
+    --module-forum: 190 70% 42%;
+    --module-news: 25 85% 48%;
+    --module-tasks: 330 65% 48%;
+    --module-travel: 175 70% 38%;
+    --module-auto: 210 80% 48%;
+    --module-moto: 25 85% 48%;
+    --module-legal: 260 70% 48%;
+    --module-health: 340 75% 48%;
+    --module-electronics: 200 80% 48%;
+
+    /* Signal colors */
+    --signal-bullish: 145 65% 40%;
+    --signal-bearish: 0 72% 48%;
+    --signal-neutral: 45 90% 48%;
+    --signal-info: 200 80% 48%;
+
+    /* Regime backgrounds */
+    --regime-expansion: 145 40% 92%;
+    --regime-expansion-border: 145 40% 75%;
+    --regime-moderate: 175 40% 92%;
+    --regime-moderate-border: 175 40% 75%;
+    --regime-flat: 45 40% 92%;
+    --regime-flat-border: 45 40% 75%;
+    --regime-tightening: 0 40% 92%;
+    --regime-tightening-border: 0 40% 75%;
+  }
+
+  .light {
+    --background: 0 0% 98%;
+    --foreground: 220 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 12%;
+
+    --primary: 38 90% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 14% 30%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 38 70% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 85%;
+    --input: 220 14% 85%;
+    --ring: 38 90% 48%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 97%;
+    --sidebar-foreground: 220 14% 30%;
+    --sidebar-primary: 38 90% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 92%;
+    --sidebar-accent-foreground: 220 14% 30%;
+    --sidebar-border: 220 14% 88%;
+    --sidebar-ring: 38 90% 48%;
+
+    /* ONC custom tokens */
+    --gold: 38 90% 48%;
+    --gold-dim: 38 60% 35%;
+    --gold-glow: 38 100% 60%;
+    --surface-elevated: 0 0% 96%;
+    --surface-hover: 220 14% 94%;
+    --gradient-gold: linear-gradient(135deg, hsl(38 90% 48%), hsl(28 85% 42%));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 98%), hsl(0 0% 96%));
+    --shadow-gold: 0 4px 30px -8px hsl(38 90% 48% / 0.2);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.08);
+
+    /* Module colors */
+    --module-finance: 38 90% 48%;
+    --module-tax: 160 60% 38%;
+    --module-liquidity: 210 80% 48%;
+    --module-pension: 280 55% 48%;
+    --module-acquisition: 350 70% 48%;
+    --module-reports: 40 15% 50%;
+    --module-forum: 190 70% 42%;
+    --module-news: 25 85% 48%;
+    --module-tasks: 330 65% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  .bg-gold {
+    background-color: hsl(var(--gold));
+  }
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+  .glow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  .bg-surface-elevated {
+    background-color: hsl(var(--surface-elevated));
+  }
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+}
+
+/* =====================================================================
+   WONC — Design System Institucional (Ordem Social)
+   Escopado por .wonc-shell para não vazar no resto do ONC
+   ===================================================================== */
+.wonc-shell {
+  /* Base institucional: neutros frios sofisticados */
+  --wonc-bg: 215 25% 6%;
+  --wonc-surface: 215 22% 9%;
+  --wonc-surface-2: 215 20% 12%;
+  --wonc-surface-3: 215 18% 15%;
+  --wonc-border: 215 16% 19%;
+  --wonc-border-strong: 215 14% 26%;
+  --wonc-fg: 210 25% 94%;
+  --wonc-fg-muted: 215 12% 62%;
+  --wonc-fg-subtle: 215 10% 48%;
+
+  /* Identidade — teal institucional + apoios */
+  --wonc-primary: 178 70% 41%;
+  --wonc-primary-fg: 215 25% 6%;
+  --wonc-primary-soft: 178 50% 18%;
+
+  --wonc-accent: 215 75% 58%;       /* azul profundo */
+  --wonc-accent-soft: 215 60% 18%;
+
+  --wonc-success: 152 60% 42%;      /* verde institucional */
+  --wonc-success-soft: 152 40% 15%;
+
+  --wonc-warn: 38 92% 55%;          /* âmbar */
+  --wonc-warn-soft: 38 60% 18%;
+
+  --wonc-danger: 354 70% 52%;       /* bordô */
+  --wonc-danger-soft: 354 50% 18%;
+
+  --wonc-violet: 268 60% 60%;       /* IA / insights */
+  --wonc-violet-soft: 268 40% 18%;
+
+  /* Sigilo */
+  --wonc-secrecy-publico: 152 50% 45%;
+  --wonc-secrecy-restrito: 38 80% 55%;
+  --wonc-secrecy-reservado: 25 80% 55%;
+  --wonc-secrecy-sigiloso: 354 70% 52%;
+
+  /* Sombras institucionais */
+  --wonc-shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.4);
+  --wonc-shadow: 0 4px 16px -4px hsl(0 0% 0% / 0.5);
+  --wonc-shadow-lg: 0 12px 40px -12px hsl(0 0% 0% / 0.6);
+  --wonc-ring: 0 0 0 1px hsl(var(--wonc-primary) / 0.5);
+
+  background: hsl(var(--wonc-bg));
+  color: hsl(var(--wonc-fg));
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+
+/* Tema claro institucional */
+.wonc-shell.wonc-light {
+  --wonc-bg: 210 25% 98%;
+  --wonc-surface: 0 0% 100%;
+  --wonc-surface-2: 215 20% 96%;
+  --wonc-surface-3: 215 18% 92%;
+  --wonc-border: 215 16% 88%;
+  --wonc-border-strong: 215 14% 78%;
+  --wonc-fg: 215 30% 12%;
+  --wonc-fg-muted: 215 12% 38%;
+  --wonc-fg-subtle: 215 10% 52%;
+
+  --wonc-primary: 178 70% 32%;
+  --wonc-primary-fg: 0 0% 100%;
+  --wonc-primary-soft: 178 50% 92%;
+  --wonc-accent-soft: 215 60% 92%;
+  --wonc-success-soft: 152 40% 92%;
+  --wonc-warn-soft: 38 60% 92%;
+  --wonc-danger-soft: 354 50% 94%;
+  --wonc-violet-soft: 268 40% 94%;
+}
+
+@layer utilities {
+  .wonc-bg { background-color: hsl(var(--wonc-bg)); }
+  .wonc-surface { background-color: hsl(var(--wonc-surface)); }
+  .wonc-surface-2 { background-color: hsl(var(--wonc-surface-2)); }
+  .wonc-surface-3 { background-color: hsl(var(--wonc-surface-3)); }
+  .wonc-border { border-color: hsl(var(--wonc-border)); }
+  .wonc-border-strong { border-color: hsl(var(--wonc-border-strong)); }
+  .wonc-fg { color: hsl(var(--wonc-fg)); }
+  .wonc-fg-muted { color: hsl(var(--wonc-fg-muted)); }
+  .wonc-fg-subtle { color: hsl(var(--wonc-fg-subtle)); }
+  .wonc-text-primary { color: hsl(var(--wonc-primary)); }
+  .wonc-text-accent { color: hsl(var(--wonc-accent)); }
+  .wonc-bg-primary { background-color: hsl(var(--wonc-primary)); color: hsl(var(--wonc-primary-fg)); }
+  .wonc-bg-primary-soft { background-color: hsl(var(--wonc-primary-soft)); }
+  .wonc-bg-accent-soft { background-color: hsl(var(--wonc-accent-soft)); }
+  .wonc-bg-warn-soft { background-color: hsl(var(--wonc-warn-soft)); color: hsl(var(--wonc-warn)); }
+  .wonc-bg-success-soft { background-color: hsl(var(--wonc-success-soft)); color: hsl(var(--wonc-success)); }
+  .wonc-bg-danger-soft { background-color: hsl(var(--wonc-danger-soft)); color: hsl(var(--wonc-danger)); }
+  .wonc-bg-violet-soft { background-color: hsl(var(--wonc-violet-soft)); color: hsl(var(--wonc-violet)); }
+  .wonc-shadow { box-shadow: var(--wonc-shadow); }
+  .wonc-shadow-lg { box-shadow: var(--wonc-shadow-lg); }
+  .wonc-ring-focus:focus-visible { outline: none; box-shadow: var(--wonc-ring); }
+
+  /* Sigilo badges */
+  .wonc-secrecy-publico { background: hsl(var(--wonc-secrecy-publico) / 0.15); color: hsl(var(--wonc-secrecy-publico)); border: 1px solid hsl(var(--wonc-secrecy-publico) / 0.3); }
+  .wonc-secrecy-restrito { background: hsl(var(--wonc-secrecy-restrito) / 0.15); color: hsl(var(--wonc-secrecy-restrito)); border: 1px solid hsl(var(--wonc-secrecy-restrito) / 0.3); }
+  .wonc-secrecy-reservado { background: hsl(var(--wonc-secrecy-reservado) / 0.15); color: hsl(var(--wonc-secrecy-reservado)); border: 1px solid hsl(var(--wonc-secrecy-reservado) / 0.3); }
+  .wonc-secrecy-sigiloso { background: hsl(var(--wonc-secrecy-sigiloso) / 0.15); color: hsl(var(--wonc-secrecy-sigiloso)); border: 1px solid hsl(var(--wonc-secrecy-sigiloso) / 0.3); }
+}
+
+/* Scrollbar discreto WONC */
+.wonc-shell ::-webkit-scrollbar { width: 10px; height: 10px; }
+.wonc-shell ::-webkit-scrollbar-track { background: hsl(var(--wonc-bg)); }
+.wonc-shell ::-webkit-scrollbar-thumb { background: hsl(var(--wonc-border-strong)); border-radius: 6px; border: 2px solid hsl(var(--wonc-bg)); }
+.wonc-shell ::-webkit-scrollbar-thumb:hover { background: hsl(var(--wonc-fg-subtle)); }
+
+/* ─────────────────────────────────────────────────────────────────
+   RichEditor — modo página A4 (ABNT 3/2/3/2cm) e modo fluxo
+   Reproduz fidedignamente a sensação Word/Google Docs:
+   - folha branca centralizada com sombra e tipografia serifada
+   - margens superior/esquerda 3cm, inferior/direita 2cm
+   - régua superior em centímetros
+   - quebra de página automática a cada 297mm
+   ───────────────────────────────────────────────────────────── */
+.wonc-editor-page-mode {
+  background: hsl(var(--wonc-bg, 220 18% 8%));
+}
+.wonc-editor-page-canvas {
+  width: 100%;
+  min-height: 100%;
+}
+.wonc-editor-page-sheet {
+  width: 21cm;
+  min-height: 29.7cm;
+  background: #ffffff;
+  color: #1a1a1a;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  position: relative;
+  border-radius: 2px;
+  /* Margens ABNT: superior 3cm, direita 2cm, inferior 2cm, esquerda 3cm */
+  padding: 3cm 2cm 2cm 3cm;
+  /* Tipografia clássica ABNT */
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+/* Quebra de página visual a cada 29.7cm de conteúdo */
+.wonc-editor-page-sheet::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: 29.7cm;
+  border-top: 1px dashed rgba(0,0,0,0.15);
+  pointer-events: none;
+}
+
+/* Régua superior em cm (0..21) */
+.wonc-editor-ruler {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 18px;
+  background: linear-gradient(to bottom, #f4f1eb, #e9e4d8);
+  border-bottom: 1px solid #cdc6b3;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.wonc-editor-ruler-tick {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(60, 50, 30, 0.35);
+}
+.wonc-editor-ruler-tick > span {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  font-size: 8px;
+  color: #6b5f3e;
+  user-select: none;
+}
+
+/* Conteúdo interno — sobrescreve cores escuras do tema dentro da folha */
+.wonc-editor-page-sheet .wonc-rich-editor,
+.wonc-editor-page-sheet .ProseMirror {
+  outline: none;
+  color: #1a1a1a;
+  min-height: 22cm;
+}
+.wonc-editor-page-sheet .ProseMirror p { margin: 0 0 0.5em; }
+.wonc-editor-page-sheet .ProseMirror h1 { font-size: 18pt; margin: 1em 0 0.5em; font-weight: 700; }
+.wonc-editor-page-sheet .ProseMirror h2 { font-size: 14pt; margin: 0.9em 0 0.4em; font-weight: 700; }
+.wonc-editor-page-sheet .ProseMirror h3 { font-size: 12pt; margin: 0.8em 0 0.4em; font-weight: 700; }
+.wonc-editor-page-sheet .ProseMirror a { color: #1a4a8a; text-decoration: underline; }
+.wonc-editor-page-sheet .ProseMirror blockquote {
+  border-left: 3px solid #cdc6b3;
+  margin: 0.8em 0;
+  padding: 0.2em 0 0.2em 1em;
+  color: #4a4a4a;
+  font-style: italic;
+}
+.wonc-editor-page-sheet .ProseMirror table {
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  width: 100%;
+}
+.wonc-editor-page-sheet .ProseMirror th,
+.wonc-editor-page-sheet .ProseMirror td {
+  border: 1px solid #b8b1a0;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+.wonc-editor-page-sheet .ProseMirror th { background: #f4f1eb; font-weight: 700; }
+.wonc-editor-page-sheet .ProseMirror hr { border: 0; border-top: 1px solid #b8b1a0; margin: 1em 0; }
+.wonc-editor-page-sheet .ProseMirror ul,
+.wonc-editor-page-sheet .ProseMirror ol { padding-left: 1.6em; margin: 0.4em 0; }
+.wonc-editor-page-sheet .ProseMirror code {
+  background: #f4f1eb;
+  border: 1px solid #cdc6b3;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 90%;
+}
+.wonc-editor-page-sheet .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #a8a08c;
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+
+/* Modo fluxo — usa tema escuro do WONC */
+.wonc-editor-flow-canvas .ProseMirror {
+  outline: none;
+  padding: 16px 20px;
+  color: hsl(var(--wonc-fg, 40 20% 92%));
+  min-height: 360px;
+}
+.wonc-editor-flow-canvas .ProseMirror p { margin: 0 0 0.5em; }
+.wonc-editor-flow-canvas .ProseMirror h1 { font-size: 1.6em; margin: 0.8em 0 0.4em; font-weight: 700; }
+.wonc-editor-flow-canvas .ProseMirror h2 { font-size: 1.3em; margin: 0.7em 0 0.4em; font-weight: 700; }
+.wonc-editor-flow-canvas .ProseMirror h3 { font-size: 1.1em; margin: 0.6em 0 0.3em; font-weight: 700; }
+.wonc-editor-flow-canvas .ProseMirror a { color: hsl(var(--wonc-primary, 38 90% 55%)); text-decoration: underline; }
+.wonc-editor-flow-canvas .ProseMirror blockquote {
+  border-left: 3px solid hsl(var(--wonc-primary, 38 90% 55%));
+  padding-left: 1em;
+  color: hsl(var(--wonc-fg-muted, 40 10% 70%));
+  font-style: italic;
+}
+.wonc-editor-flow-canvas .ProseMirror table { border-collapse: collapse; width: 100%; }
+.wonc-editor-flow-canvas .ProseMirror th,
+.wonc-editor-flow-canvas .ProseMirror td {
+  border: 1px solid hsl(var(--wonc-border, 220 14% 18%));
+  padding: 6px 8px;
+}
+.wonc-editor-flow-canvas .ProseMirror th { background: hsl(var(--wonc-surface-2, 220 14% 14%)); }
+.wonc-editor-flow-canvas .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: hsl(var(--wonc-fg-subtle, 40 8% 50%));
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
