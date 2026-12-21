@@ -70,7 +70,7 @@ const ManualONC = () => {
             <li>📜 <b>Código-fonte auditável</b> — as políticas de segurança estão expressas no código, verificáveis por qualquer auditor</li>
             <li>⚖️ <b>Decisão irreversível</b> — a arquitetura de segurança é imutável, não pode ser relaxada por decisão administrativa</li>
             <li>🔒 <b>Senhas criptografadas</b> com bcrypt — impossível recuperar senhas originais</li>
-            <li>🧱 <b>Edge Functions</b> com validação JWT em todas as operações sensíveis</li>
+            <li>🔒 <b>100% Local-First</b> — dados em IndexedDB no aparelho, barreira de rede ativa e backup cifrado AES-256-GCM (.oncbackup)</li>
           </ul>
         </Section>
 

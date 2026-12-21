@@ -8,6 +8,9 @@ import {
   ChevronRight,
   CheckCircle2,
   AlertCircle,
+  Target,
+  Scale,
+  Car,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -90,6 +93,24 @@ export default function Dinheiro() {
   };
 
   const cards = [
+    {
+      title: "Meta US$ 2.000/mês (Dividendos)",
+      desc: "Carteira real (STRD, STRC, JEPI, JEPQ, O), retenção 30% EUA e simulador DRIP exclusivo em JEPI/JEPQ.",
+      to: "/ordem-financeira?tab=meta-dividendos",
+      icon: Target,
+    },
+    {
+      title: "Reserva BRL × USD (MP vs. Wise)",
+      desc: "Simulador R$ 100 mil+ (R$ 10 mil/mês): Caixinha Mercado Pago (IR regressivo) vs. Wise Rende+ com ponto de virada do dólar.",
+      to: "/ordem-financeira?tab=reserva-usd",
+      icon: Scale,
+    },
+    {
+      title: "Folga Pós-Quitação HR-V",
+      desc: "R$ 3.455,18/mês liberados em 20/12/2026 — simule a aceleração na Reserva e nos aportes em dólar.",
+      to: "/ordem-financeira?tab=folga-hrv",
+      icon: Car,
+    },
     {
       title: "Ordem Financeira",
       desc: "Contas bancárias, cartões, lançamentos, orçamento, patrimônio e inflação sentida.",

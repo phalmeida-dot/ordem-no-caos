@@ -35,7 +35,7 @@ const COLORS = ["hsl(var(--primary))", "hsl(var(--module-finance))", "hsl(var(--
 const fmt = (val: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(val);
 
-const REPORT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-report`;
+// Modo 100% offline: relatórios são consolidados localmente no aparelho.
 
 const BADGE_EMOJIS: Record<string, string> = {
   "Sobrevivente": "🪖", "Resiliente": "🛡️", "Formiga": "🐜", "Construtor": "🏗️",
@@ -136,7 +136,7 @@ const RelatoriosONC = () => {
       const token = session?.access_token || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
       const moduleParam = selectedModules.length === MODULES.length ? "all" : selectedModules[0];
 
-      const resp = await fetch(REPORT_URL, {
+      toast.info("Modo 100% offline: gere o relatório consolidado local e exporte em PDF."); setAiLoading(false); return; const resp = await fetch("", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ module: moduleParam, module_keys: selectedModules, date_from: dateFrom, date_to: dateTo }),

@@ -141,44 +141,17 @@ const TributosJuros = () => {
 
   const generateTaxComparison = useCallback(async () => {
     setTaxCompareLoading(true);
-    setTaxCompare("");
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      const token = session?.access_token || "";
-      const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/compare-taxes`;
-      const resp = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({}),
-      });
-      if (!resp.ok) { toast.error("Erro ao gerar análise"); setTaxCompareLoading(false); return; }
-      if (!resp.body) throw new Error("No body");
-      const reader = resp.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      let fullText = "";
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        let nl: number;
-        while ((nl = buffer.indexOf("\n")) !== -1) {
-          let line = buffer.slice(0, nl);
-          buffer = buffer.slice(nl + 1);
-          if (line.endsWith("\r")) line = line.slice(0, -1);
-          if (!line.startsWith("data: ")) continue;
-          const json = line.slice(6).trim();
-          if (json === "[DONE]") break;
-          try {
-            const p = JSON.parse(json);
-            const c = p.choices?.[0]?.delta?.content;
-            if (c) { fullText += c; setTaxCompare(fullText); }
-          } catch { buffer = line + "\n" + buffer; break; }
-        }
-      }
-    } catch (err: any) {
-      toast.error("Erro: " + err.message);
-    } finally { setTaxCompareLoading(false); }
+    setTaxCompare(
+      [
+        "### Comparativo Tributário Local (Modo 100% Offline)",
+        "",
+        "- **Brasil (IRPF + Renda Fixa):** IR regressivo de 22,5% a 15% na renda fixa; tabela progressiva até 27,5% no IRPF.",
+        "- **Estados Unidos (Dividendos para não residente):** retenção de 30% na fonte sobre dividendos de ETFs/REITs americanos; tributação anual de 15% sobre rendimentos no exterior (Lei 14.754/2023).",
+        "- Utilize os simuladores abaixo e a aba **Reserva BRL × USD** para cálculos detalhados 100% no seu aparelho.",
+      ].join("\n"),
+    );
+    toast.info("Resumo tributário gerado localmente (100% offline).");
+    setTaxCompareLoading(false);
   }, []);
 
   // Keep salary in sync

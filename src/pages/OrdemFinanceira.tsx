@@ -1,10 +1,19 @@
-import { useState, lazy, Suspense } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
-  Wallet, BarChart3, TrendingUp, CreditCard, PieChart, FileSpreadsheet, Landmark, CheckSquare,
+  Wallet,
+  BarChart3,
+  TrendingUp,
+  CreditCard,
+  FileSpreadsheet,
+  Landmark,
+  CheckSquare,
+  Target,
+  Scale,
+  Car,
 } from "lucide-react";
 import ModulePageLayout, { EmbeddedModeContext } from "@/components/ModulePageLayout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
 
 const OFProfile = lazy(() => import("./ordem-financeira/OFProfile"));
 const OFDashboard = lazy(() => import("./ordem-financeira/OFDashboard"));
@@ -19,6 +28,9 @@ const OFGoals = lazy(() => import("./ordem-financeira/OFGoals"));
 const OFCardInvoices = lazy(() => import("./ordem-financeira/OFCardInvoices"));
 const OFInflacaoSentida = lazy(() => import("./ordem-financeira/OFInflacaoSentida"));
 const OFFinanceDocuments = lazy(() => import("./ordem-financeira/OFFinanceDocuments"));
+const OFDividendGoal = lazy(() => import("./ordem-financeira/OFDividendGoal"));
+const OFReserveComparison = lazy(() => import("./ordem-financeira/OFReserveComparison"));
+const OFPostPayoffSurplus = lazy(() => import("./ordem-financeira/OFPostPayoffSurplus"));
 const ImpostoRenda = lazy(() => import("./ImpostoRenda"));
 
 const Loader = () => (
@@ -32,11 +44,16 @@ const wrap = (node: React.ReactNode) => <Suspense fallback={<Loader />}>{node}</
 // Abas unificadas — sempre visíveis
 const groups = [
   { value: "dashboard", label: "Dashboard & Perfil", icon: BarChart3 },
-  { value: "contas-transacoes-checklist", label: "Contas, Transações & Checklist", icon: Landmark },
-  { value: "patrimonio-investimentos", label: "Patrimônio, Investimentos, Dividendos & Metas", icon: TrendingUp },
+  { value: "meta-dividendos", label: "Meta US$ 2.000/mês", icon: Target },
+  { value: "reserva-usd", label: "Reserva BRL × USD", icon: Scale },
+  { value: "folga-hrv", label: "Folga HR-V", icon: Car },
+  { value: "contas-transacoes-checklist", label: "Contas & Transações", icon: Landmark },
+  { value: "patrimonio-investimentos", label: "Patrimônio & Invest.", icon: TrendingUp },
   { value: "parcelamentos-faturas", label: "Parcelamentos & Faturas", icon: CreditCard },
-  { value: "ir-inflacao", label: "Imposto de Renda & Inflação Sentida", icon: FileSpreadsheet },
+  { value: "ir-inflacao", label: "IR & Inflação", icon: FileSpreadsheet },
 ];
+
+const VALID_TABS = new Set(groups.map((g) => g.value));
 
 // Sub-abas internas (estilo "pill toggle" enxuto, sem TabsList grande)
 const SubTabs = ({ items, defaultValue }: { items: { value: string; label: string; node: React.ReactNode }[]; defaultValue: string }) => {
@@ -47,6 +64,7 @@ const SubTabs = ({ items, defaultValue }: { items: { value: string; label: strin
         {items.map((it) => (
           <button
             key={it.value}
+            type="button"
             onClick={() => setActive(it.value)}
             className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
               active === it.value
@@ -66,17 +84,38 @@ const SubTabs = ({ items, defaultValue }: { items: { value: string; label: strin
 };
 
 const OrdemFinanceira = () => {
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get("tab") || "dashboard";
+  const initialTab = VALID_TABS.has(tabParam) ? tabParam : "dashboard";
+  const [activeTab, setActiveTab] = useState(initialTab);
+
+  useEffect(() => {
+    const t = searchParams.get("tab");
+    if (t && VALID_TABS.has(t) && t !== activeTab) {
+      setActiveTab(t);
+    }
+  }, [searchParams, activeTab]);
+
+  const handleTabChange = (next: string) => {
+    setActiveTab(next);
+    const nextParams = new URLSearchParams(searchParams);
+    if (next === "dashboard") {
+      nextParams.delete("tab");
+    } else {
+      nextParams.set("tab", next);
+    }
+    setSearchParams(nextParams, { replace: true });
+  };
 
   return (
-    <ModulePageLayout title="Ordem Financeira" subtitle="Patrimônio & Família" icon={Wallet} colorClass="module-finance">
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+    <ModulePageLayout title="Ordem Financeira" subtitle="Patrimônio, Metas & Estratégia" icon={Wallet} colorClass="module-finance">
+      <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
         <TabsList className="w-full flex flex-wrap h-auto gap-1 bg-secondary/50 p-1.5 rounded-xl">
           {groups.map((tab) => {
             const Icon = tab.icon;
             return (
               <TabsTrigger key={tab.value} value={tab.value} className="flex items-center gap-1.5 text-xs">
-                <Icon className="w-3.5 h-3.5" /> {tab.label}
+                <Icon className="w-3.5 h-3.5 shrink-0" /> {tab.label}
               </TabsTrigger>
             );
           })}
@@ -91,6 +130,18 @@ const OrdemFinanceira = () => {
                 { value: "perfil", label: "Perfil", node: wrap(<OFProfile />) },
               ]}
             />
+          </TabsContent>
+
+          <TabsContent value="meta-dividendos">
+            {wrap(<OFDividendGoal />)}
+          </TabsContent>
+
+          <TabsContent value="reserva-usd">
+            {wrap(<OFReserveComparison />)}
+          </TabsContent>
+
+          <TabsContent value="folga-hrv">
+            {wrap(<OFPostPayoffSurplus />)}
           </TabsContent>
 
           {/* Contas + Transações (sub-abas) com Checklist em coluna lateral à direita */}
